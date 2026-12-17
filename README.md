@@ -21,7 +21,7 @@ See assigned students with phone and address
 Mark daily attendance (present or absent) for all students on one page
 Record what was taught each day (topic and notes)
 
-Student
+Student 
 
 See their teacher and the teacher's phone number
 See attendance history, days present, and days remaining
