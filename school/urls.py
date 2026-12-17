@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import views, teacher_views
 
 urlpatterns = [
     path('students/', views.student_list, name='student_list'),
@@ -18,4 +18,7 @@ urlpatterns = [
     path('enrollments/add/', views.enrollment_add, name='enrollment_add'),
     path('enrollments/<int:pk>/edit/', views.enrollment_edit, name='enrollment_edit'),
     path('enrollments/<int:enrollment_id>/payment/', views.payment_add, name='payment_add'),
+
+    path('attendance/', teacher_views.attendance_mark, name='attendance_mark'),
+    path('lessons/<int:enrollment_id>/', teacher_views.lesson_list, name='lesson_list'),    
 ]

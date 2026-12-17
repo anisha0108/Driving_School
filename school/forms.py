@@ -4,6 +4,7 @@ from django.contrib.auth.password_validation import validate_password
 from accounts.models import User
 from .models import Course, Enrollment, Payment
 
+from .models import Course, Enrollment, Lesson, Payment
 
 class BootstrapMixin:
     """Adds Bootstrap classes to every field."""
@@ -69,3 +70,12 @@ class PaymentForm(BootstrapMixin, forms.ModelForm):
         model = Payment
         fields = ['amount', 'date', 'mode', 'note']
         widgets = {'date': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date'})} 
+
+class LessonForm(BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = Lesson
+        fields = ['date', 'topic', 'notes']
+        widgets = {
+            'date': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date'}),
+            'notes': forms.Textarea(attrs={'rows': 2}),
+        }

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Mark Attendance</h3>
+
+<form method="get" class="d-flex align-items-center gap-2 mb-3">
+  <label class="form-label mb-0">Date</label>
+  <input type="date" name="date" value="{{ day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}"
+         class="form-control w-auto" onchange="this.form.submit()">
+  <span class="text-muted">{{ day|date:"l, d M Y" }}</span>
+</form>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-striped mb-0 align-middle">
+        <thead><tr><th>Student</th><th>Course</th><th>Days left</th><th>Attendance</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.e.student.get_full_name|default:r.e.student.username }}</td>
+            <td>{{ r.e.course.name }}</td>
+            <td>{{ r.e.days_remaining }}</td>
+            <td>
+              <input type="radio" class="btn-check" name="status_{{ r.e.pk }}" id="p{{ r.e.pk }}"
+                     value="present" {% if r.status == 'present' %}checked{% endif %}>
+              <label class="btn btn-outline-success btn-sm" for="p{{ r.e.pk }}">Present</label>
+              <input type="radio" class="btn-check" name="status_{{ r.e.pk }}" id="a{{ r.e.pk }}"
+                     value="absent" {% if r.status == 'absent' %}checked{% endif %}>
+              <label class="btn btn-outline-danger btn-sm" for="a{{ r.e.pk }}">Absent</label>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-center text-muted">No students assigned to you yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% if rows %}<button class="btn btn-primary mt-3">Save attendance</button>{% endif %}
+</form>
+{% endblock %}

@@ -22,6 +22,11 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'course_list' %}">Courses</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'enrollment_list' %}">Enrollments</a></li>
         </ul>
+                {% elif user.role == 'teacher' %}
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'teacher_dashboard' %}">My Students</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'attendance_mark' %}">Mark Attendance</a></li>
+        </ul>
         {% else %}
         <div class="me-auto"></div>
         {% endif %}
